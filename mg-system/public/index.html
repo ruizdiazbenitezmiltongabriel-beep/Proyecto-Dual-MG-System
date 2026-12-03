@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MG System — Taller Técnico MG REPARACIONES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="mg-wallpaper">
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-logo-badge">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </div>
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <h1 class="brand-title" style="font-size:1.75rem;">MG System</h1>
+        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0.25rem;">Taller Técnico MG REPARACIONES</p>
+        <p style="font-size:0.74rem; color:#64748b; margin-top:0.15rem;">Barrio Santa Elena · Liberación, San Pedro</p>
+      </div>
+
+      <form id="loginForm" style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="field-group">
+          <label class="field-label" for="loginUser">Usuario</label>
+          <input id="loginUser" type="text" class="mg-input" placeholder="admin" value="admin" required autocomplete="username" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loginPass">Contraseña</label>
+          <input id="loginPass" type="password" class="mg-input" placeholder="••••••" value="mg2026" required autocomplete="current-password" />
+        </div>
+        <div id="loginError" class="hidden" style="font-size:0.82rem; color:#fca5a5; background:rgba(127,29,29,0.45); border:1px solid rgba(248,113,113,0.4); border-radius:8px; padding:0.55rem 0.75rem;"></div>
+        <button type="submit" class="btn btn-cyan" style="width:100%; margin-top:0.35rem; padding:0.75rem;">
+          Iniciar Sesión
+        </button>
+      </form>
+
+      <p style="text-align:center; font-size:0.74rem; color:#64748b; margin-top:1.25rem;">
+        Acceso exclusivo Administrador · Credenciales: <strong style="color:#94a3b8;">admin / mg2026</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Menú Lateral -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <div class="brand-title">MG System</div>
+          <div class="brand-subtitle">MG REPARACIONES</div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-btn active" data-section="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-btn" data-section="clientes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Clientes</span>
+          </button>
+          <button class="nav-btn" data-section="ordenes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>Órdenes de Reparación</span>
+          </button>
+          <button class="nav-btn" data-section="inventario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span>Inventario</span>
+          </button>
+          <button class="nav-btn" data-section="ventas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Ventas y Pagos</span>
+          </button>
+          <button class="nav-btn" data-section="reportes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reportes</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="operator-info">
+          <div id="sidebarUserName" class="operator-name">Milton Gabriel Ruiz Díaz Benítez</div>
+          <div id="sidebarEngineBadge" class="operator-role">Administrador · PostgreSQL</div>
+        </div>
+        <button id="btnLogout" class="btn-logout">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="page-heading">
+          <h1 id="pageTitle">Panel de Control - MG REPARACIONES</h1>
+          <p id="pageSubtitle">Resumen operativo en tiempo real, órdenes activas y control de stock</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="global-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="globalSearchInput" type="text" class="global-search-input" placeholder="Buscar orden, C.I. o artículo..." />
+          </div>
+
+          <button id="btnBellAlerts" class="icon-pill-btn" title="Ver alertas de stock bajo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="bellBadge" class="notif-dot hidden">0</span>
+          </button>
+
+          <div class="avatar-pill">
+            <div class="avatar-circle">MG</div>
+            <span style="font-weight:600;">Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="module-section" style="display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-cyan" style="cursor:pointer;" onclick="window.mgApp.navigateTo('ordenes')">
+            <div class="kpi-top">
+              <span class="kpi-label">En Reparación</span>
+              <span class="kpi-orb"></span>
+            </div>
+            <div id="kpiEnReparacion" class="kpi-value">0</div>
+            <div id="kpiEnReparacionSub" class="kpi-sub">Equipos activos en taller</div>
+          </div>
+
+          <div class="kpi-card kpi-green" style="cursor:pointer;" onclick="window.mgApp.filterOrdersFromDashboard('Listo')">
+            <div class="kpi-top">
+              <span class="kpi-label">Listos para Entrega</span>
+              <span class="kpi-orb"></span>
+            </div>
+            <div id="kpiListos" class="kpi-value">0</div>
+            <div class="kpi-sub">Pendientes de retiro por cliente</div>
+          </div>
+
+          <div class="kpi-card kpi-red" style="cursor:pointer;" onclick="window.mgApp.openLowStockInventory()">
+            <div class="kpi-top">
+              <span class="kpi-label">Alertas Reponer</span>
+              <span class="kpi-orb"></span>
+            </div>
+            <div id="kpiAlertas" class="kpi-value">0</div>
+            <div class="kpi-sub">Stock actual ≤ stock mínimo</div>
+          </div>
+
+          <div class="kpi-card kpi-purple" style="cursor:pointer;" onclick="window.mgApp.navigateTo('reportes')">
+            <div class="kpi-top">
+              <span class="kpi-label">Ingresos del Mes</span>
+              <span class="kpi-orb"></span>
+            </div>
+            <div id="kpiIngresosMes" class="kpi-value">Gs. 0</div>
+            <div class="kpi-sub">Cobros confirmados del período</div>
+          </div>
+        </div>
+
+        <div class="dashboard-split">
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Órdenes de Reparación Recientes</h2>
+              <button class="btn btn-ghost btn-sm" onclick="window.mgApp.navigateTo('ordenes')">Ver todas →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="mg-table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Equipo</th>
+                    <th>Falla</th>
+                    <th>Estado</th>
+                    <th>Garantía</th>
+                  </tr>
+                </thead>
+                <tbody id="dashOrdenesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Alertas de Stock Bajo</h2>
+              <button class="btn btn-ghost btn-sm" onclick="window.mgApp.openLowStockInventory()">Gestionar</button>
+            </div>
+            <div id="dashAlertasList" class="alert-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CLIENTES -->
+      <section id="sec-clientes" class="module-section hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2 id="clienteFormTitle" class="panel-title">Registrar Nuevo Cliente</h2>
+            <button id="btnCancelEditCliente" type="button" class="btn btn-ghost btn-sm hidden">Cancelar edición</button>
+          </div>
+          <form id="clienteForm" class="form-row form-clientes">
+            <input type="hidden" id="cliId" />
+            <div class="field-group">
+              <label class="field-label">Nombre *</label>
+              <input id="cliNombre" type="text" class="mg-input" placeholder="Ej. Juan" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Apellido *</label>
+              <input id="cliApellido" type="text" class="mg-input" placeholder="Ej. Pérez" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">C.I. (Única) *</label>
+              <input id="cliCi" type="text" class="mg-input" placeholder="Ej. 4512389" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">WhatsApp *</label>
+              <input id="cliWhatsapp" type="text" class="mg-input" placeholder="Ej. 0981123456" required />
+            </div>
+            <button id="btnSubmitCliente" type="submit" class="btn btn-cyan">Guardar Cliente</button>
+          </form>
+        </div>
+
+        <div class="glass-panel">
+          <div class="filter-bar">
+            <h2 class="panel-title">Padrón e Historial Consolidado de Clientes</h2>
+            <input id="searchClientesInput" type="text" class="mg-input" style="max-width:300px;" placeholder="Buscar por Nombre, Apellido o C.I..." />
+          </div>
+          <div class="table-wrap">
+            <table class="mg-table">
+              <thead>
+                <tr>
+                  <th>Nombre y Apellido</th>
+                  <th>C.I.</th>
+                  <th>WhatsApp</th>
+                  <th>Órdenes</th>
+                  <th>Total Invertido</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="clientesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ÓRDENES DE REPARACIÓN -->
+      <section id="sec-ordenes" class="module-section hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Nueva Orden de Reparación</h2>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.mgApp.navigateTo('clientes')">+ Nuevo Cliente</button>
+          </div>
+          <form id="ordenForm" class="form-row form-ordenes">
+            <div class="field-group">
+              <label class="field-label">Cliente (C.I.) *</label>
+              <select id="ordClienteSelect" class="mg-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Marca *</label>
+              <input id="ordMarca" type="text" class="mg-input" placeholder="Ej. Samsung" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Modelo *</label>
+              <input id="ordModelo" type="text" class="mg-input" placeholder="Ej. Galaxy A54" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Falla reportada *</label>
+              <input id="ordFalla" list="fallasSugeridas" type="text" class="mg-input" placeholder="Ej. Pantalla rota" required />
+              <datalist id="fallasSugeridas">
+                <option value="Pantalla rota"></option>
+                <option value="Pin de carga"></option>
+                <option value="Batería dañada"></option>
+                <option value="Equipo mojado"></option>
+                <option value="Flasheo y desbloqueo"></option>
+              </datalist>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Presupuesto (Gs.) *</label>
+              <input id="ordPresupuesto" type="number" min="0" step="1000" class="mg-input" placeholder="Ej. 450000" required />
+            </div>
+            <button type="submit" class="btn btn-cyan">Nueva Orden</button>
+          </form>
+        </div>
+
+        <div class="glass-panel">
+          <div class="filter-bar">
+            <div id="ordenEstadoPills" class="pill-group">
+              <button class="filter-pill active" data-estado="">Todas</button>
+              <button class="filter-pill" data-estado="Recibido">Recibido</button>
+              <button class="filter-pill" data-estado="En reparación">En reparación</button>
+              <button class="filter-pill" data-estado="Listo">Listo</button>
+              <button class="filter-pill" data-estado="Entregado">Entregado</button>
+            </div>
+            <input id="searchOrdenesInput" type="text" class="mg-input" style="max-width:280px;" placeholder="Filtrar por cliente, equipo o #..." />
+          </div>
+
+          <div class="table-wrap">
+            <table class="mg-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cliente</th>
+                  <th>Equipo</th>
+                  <th>Falla / Repuestos</th>
+                  <th>Presupuesto</th>
+                  <th>Estado Operativo</th>
+                  <th>Garantía (30 días)</th>
+                  <th>Operaciones</th>
+                </tr>
+              </thead>
+              <tbody id="ordenesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INVENTARIO -->
+      <section id="sec-inventario" class="module-section hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2 id="prodFormTitle" class="panel-title">Cargar Repuesto o Accesorio</h2>
+            <div style="display:flex; gap:0.5rem;">
+              <button id="btnCancelEditProd" type="button" class="btn btn-ghost btn-sm hidden">Cancelar edición</button>
+              <button id="btnVerMovimientos" type="button" class="btn btn-purple btn-sm">Historial de Movimientos</button>
+            </div>
+          </div>
+          <form id="productoForm" class="form-row form-inventario">
+            <input type="hidden" id="prodId" />
+            <div class="field-group">
+              <label class="field-label">Categoría *</label>
+              <select id="prodCategoriaSelect" class="mg-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Nombre del artículo *</label>
+              <input id="prodNombre" type="text" class="mg-input" placeholder="Ej. Display Samsung A54" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Costo (Gs.) *</label>
+              <input id="prodCosto" type="number" min="0" step="500" class="mg-input" placeholder="280000" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Precio Venta (Gs.) *</label>
+              <input id="prodVenta" type="number" min="0" step="500" class="mg-input" placeholder="420000" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Stock actual *</label>
+              <input id="prodStock" type="number" min="0" step="1" class="mg-input" placeholder="5" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Mínimo *</label>
+              <input id="prodMinimo" type="number" min="0" step="1" class="mg-input" value="2" required />
+            </div>
+            <button id="btnSubmitProd" type="submit" class="btn btn-cyan">Guardar</button>
+          </form>
+        </div>
+
+        <div class="glass-panel">
+          <div class="filter-bar">
+            <div id="invFiltroPills" class="pill-group">
+              <button class="filter-pill active" data-cat="" data-alerta="false">Todo el Catálogo</button>
+              <button class="filter-pill" data-cat="1" data-alerta="false">Repuestos</button>
+              <button class="filter-pill" data-cat="2" data-alerta="false">Accesorios</button>
+              <button class="filter-pill" data-cat="" data-alerta="true">Alertas "Reponer"</button>
+            </div>
+            <input id="searchInventarioInput" type="text" class="mg-input" style="max-width:290px;" placeholder="Consultar Stock en tiempo real..." />
+          </div>
+          <div class="table-wrap">
+            <table class="mg-table">
+              <thead>
+                <tr>
+                  <th>Artículo</th>
+                  <th>Categoría</th>
+                  <th>Costo</th>
+                  <th>Precio Venta</th>
+                  <th>Stock</th>
+                  <th>Mínimo</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="inventarioTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VENTAS Y PAGOS -->
+      <section id="sec-ventas" class="module-section hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="two-col-grid">
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Registrar Venta Directa de Accesorios</h2>
+              <span id="ventaSubtotalBadge" class="badge badge-listo">Total: Gs. 0</span>
+            </div>
+            <form id="ventaForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+              <div class="field-group">
+                <label class="field-label">Cliente (Nombre, Apellido y C.I.) *</label>
+                <select id="venClienteSelect" class="mg-select" required></select>
+              </div>
+              <div style="display:grid; grid-template-columns: 1.7fr 0.65fr; gap:0.75rem;">
+                <div class="field-group">
+                  <label class="field-label">Artículo (Consultar Stock en vivo) *</label>
+                  <select id="venProductoSelect" class="mg-select" required></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Cantidad *</label>
+                  <input id="venCantidad" type="number" min="1" step="1" value="1" class="mg-input" required />
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr auto; gap:0.75rem; align-items:end;">
+                <div class="field-group">
+                  <label class="field-label">Método de Pago (RN06) *</label>
+                  <select id="venMetodoSelect" class="mg-select" required>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia bancaria">Transferencia bancaria</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-green">Registrar Venta</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Cobrar Orden de Reparación</h2>
+              <span class="badge badge-reparacion">Comprobante COMP-ORD</span>
+            </div>
+            <form id="cobroOrdenForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+              <div class="field-group">
+                <label class="field-label">Orden pendiente de cobro *</label>
+                <select id="cobOrdenSelect" class="mg-select" required></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Método de Pago (RN06) *</label>
+                <select id="cobMetodoSelect" class="mg-select" required>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Transferencia bancaria">Transferencia bancaria</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-top:0.2rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.82rem; color:#cbd5e1; cursor:pointer;">
+                  <input id="cobMarcarEntregado" type="checkbox" checked style="accent-color:#22d3ee; width:16px; height:16px;" />
+                  <span>Marcar como <strong>Entregado</strong> (+30 días garantía)</span>
+                </label>
+                <button type="submit" class="btn btn-cyan">Registrar Cobro</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Historial de Pagos y Comprobantes Internos</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="mg-table">
+              <thead>
+                <tr>
+                  <th>Comprobante</th>
+                  <th>Concepto</th>
+                  <th>Cliente (C.I.)</th>
+                  <th>Método</th>
+                  <th>Monto</th>
+                  <th>Fecha</th>
+                  <th>Recibo</th>
+                </tr>
+              </thead>
+              <tbody id="pagosTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONSULTAS Y REPORTES CON GRÁFICOS -->
+      <section id="sec-reportes" class="module-section hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div class="glass-panel">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <div>
+              <h2 class="panel-title">Filtro por Período de Gestión</h2>
+              <p style="font-size:0.78rem; color:#94a3b8;">RN09: Solo suma ventas confirmadas y órdenes efectivamente cobradas</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:end; gap:0.65rem;">
+              <div class="field-group">
+                <label class="field-label">Mes</label>
+                <input id="repMesInput" type="month" class="mg-input" style="padding:0.45rem 0.7rem;" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Desde</label>
+                <input id="repDesdeInput" type="date" class="mg-input" style="padding:0.45rem 0.7rem;" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Hasta</label>
+                <input id="repHastaInput" type="date" class="mg-input" style="padding:0.45rem 0.7rem;" />
+              </div>
+              <button id="btnFiltrarReportes" class="btn btn-cyan btn-sm" style="padding:0.58rem 0.95rem;">Generar Reporte</button>
+              <button id="btnLimpiarReportes" class="btn btn-ghost btn-sm" style="padding:0.58rem 0.85rem;">Ver Todo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-top"><span class="kpi-label">Total Recaudado</span><span class="kpi-orb"></span></div>
+            <div id="repTotalGeneral" class="kpi-value">Gs. 0</div>
+            <div class="kpi-sub">Ingresos consolidados</div>
+          </div>
+          <div class="kpi-card kpi-cyan">
+            <div class="kpi-top"><span class="kpi-label">Por Reparaciones</span><span class="kpi-orb"></span></div>
+            <div id="repTotalReparaciones" class="kpi-value" style="font-size:1.5rem;">Gs. 0</div>
+            <div class="kpi-sub">Servicio técnico cobrado</div>
+          </div>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-top"><span class="kpi-label">Por Accesorios</span><span class="kpi-orb"></span></div>
+            <div id="repTotalVentas" class="kpi-value" style="font-size:1.5rem;">Gs. 0</div>
+            <div class="kpi-sub">Ventas directas mostrador</div>
+          </div>
+          <div class="kpi-card kpi-red" style="border-color:rgba(56,189,248,0.45);">
+            <div class="kpi-top"><span class="kpi-label">Efectivo vs Transf.</span></div>
+            <div id="repMetodosResumen" style="font-size:0.9rem; font-weight:700; color:#e2e8f0; margin-top:0.35rem;">—</div>
+            <div class="kpi-sub">Distribución por modalidad</div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="glass-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Gráfico de Ingresos Mensuales</h2>
+              <div style="display:flex; gap:0.75rem; font-size:0.75rem; color:#cbd5e1;">
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:3px; background:#22d3ee;"></span>Reparaciones</span>
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; border-radius:3px; background:#34d399;"></span>Accesorios</span>
+              </div>
+            </div>
+            <div id="repIngresosChart" style="width:100%; min-height:220px; margin-bottom:1rem;"></div>
+            <div class="table-wrap">
+              <table class="mg-table">
+                <thead>
+                  <tr>
+                    <th>Mes</th>
+                    <th>Operaciones</th>
+                    <th>Reparaciones</th>
+                    <th>Ventas</th>
+                    <th>Total Cobrado</th>
+                  </tr>
+                </thead>
+                <tbody id="repIngresosBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-panel" style="display:flex; flex-direction:column; gap:1.15rem;">
+            <div>
+              <div class="panel-header">
+                <h2 class="panel-title">Gráfico de Fallas Más Frecuentes</h2>
+              </div>
+              <div id="repFallasDonut" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1.25rem; margin-bottom:1rem;"></div>
+              <div id="repFallasContainer" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+            </div>
+
+            <div style="border-top:1px solid rgba(148,163,184,0.15); padding-top:1rem;">
+              <div class="panel-header" style="margin-bottom:0.65rem;">
+                <h2 class="panel-title" style="font-size:0.95rem;">Distribución por Método de Pago</h2>
+              </div>
+              <div id="repMetodosChart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL MULTIUSO -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="panel-header no-print" style="border-bottom:1px solid rgba(148,163,184,0.16); padding-bottom:0.75rem;">
+        <h3 id="modalTitle" class="panel-title">Detalle</h3>
+        <button id="btnCloseModal" class="btn btn-ghost btn-sm">✕ Cerrar</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
