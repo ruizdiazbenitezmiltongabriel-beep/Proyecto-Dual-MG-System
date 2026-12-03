@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MG System - MG REPARACIONES</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen">
+
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl p-8 w-full max-w-md shadow-2xl">
+      <h1 class="text-2xl font-bold text-center text-cyan-400">MG System</h1>
+      <p class="text-sm text-gray-400 text-center mt-1 mb-6">Taller Técnico MG REPARACIONES</p>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm text-gray-300 mb-1">Usuario</label>
+          <input id="loginUser" type="text" value="admin" required
+            class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-sm text-gray-300 mb-1">Contraseña</label>
+          <input id="loginPass" type="password" value="mg2026" required
+            class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 focus:outline-none focus:border-cyan-400" />
+        </div>
+        <p id="loginError" class="text-red-400 text-sm hidden"></p>
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black font-semibold transition">
+          Iniciar Sesión
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="appView" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Menú lateral -->
+    <aside class="glass-panel md:w-64 p-5 flex flex-col justify-between">
+      <div>
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-cyan-400">MG System</h2>
+          <p class="text-xs text-gray-400">MG REPARACIONES</p>
+        </div>
+        <nav class="space-y-2 text-sm">
+          <button data-section="dashboard" class="nav-btn nav-active w-full text-left px-3 py-2.5 rounded-lg transition">Dashboard</button>
+          <button data-section="clientes" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Clientes</button>
+          <button data-section="ordenes" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Órdenes de Reparación</button>
+          <button data-section="inventario" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Inventario</button>
+          <button data-section="ventas" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Ventas y Pagos</button>
+          <button data-section="reportes" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Reportes</button>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-white/10">
+        <p id="adminName" class="text-xs text-gray-400 mb-2">Administrador</p>
+        <button id="logoutBtn" class="w-full py-2 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 text-sm hover:bg-red-500/30">
+          Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 p-6 overflow-y-auto space-y-6">
+      <div id="toast" class="hidden fixed top-4 right-4 z-50 px-4 py-2.5 rounded-lg glass-panel text-sm font-medium"></div>
+
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="app-section space-y-6">
+        <h1 class="text-2xl font-bold">Panel de Control - MG REPARACIONES</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-panel kpi-cyan rounded-xl p-4">
+            <p class="text-sm text-gray-300">En Reparación</p>
+            <p id="kpiReparacion" class="text-3xl font-bold text-cyan-400 mt-1">0</p>
+          </div>
+          <div class="glass-panel kpi-green rounded-xl p-4">
+            <p class="text-sm text-gray-300">Listos para Entrega</p>
+            <p id="kpiListos" class="text-3xl font-bold text-green-400 mt-1">0</p>
+          </div>
+          <div class="glass-panel kpi-red rounded-xl p-4">
+            <p class="text-sm text-gray-300">Alertas Reponer</p>
+            <p id="kpiAlertas" class="text-3xl font-bold text-red-400 mt-1">0</p>
+          </div>
+          <div class="glass-panel kpi-purple rounded-xl p-4">
+            <p class="text-sm text-gray-300">Ingresos del Mes</p>
+            <p id="kpiIngresos" class="text-2xl font-bold text-purple-300 mt-1">Gs. 0</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="glass-panel rounded-xl p-5 lg:col-span-2 overflow-x-auto">
+            <h2 class="text-lg font-semibold mb-3">Órdenes de Reparación Recientes</h2>
+            <table class="w-full text-sm text-left">
+              <thead class="text-gray-400 border-b border-white/10">
+                <tr>
+                  <th class="py-2">Cliente</th>
+                  <th>Equipo</th>
+                  <th>Falla</th>
+                  <th>Estado</th>
+                  <th>Garantía</th>
+                </tr>
+              </thead>
+              <tbody id="dashOrdenesBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <h2 class="text-lg font-semibold mb-3">Alertas de Stock Bajo</h2>
+            <div id="dashAlertasList" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CLIENTES -->
+      <section id="sec-clientes" class="app-section hidden space-y-5">
+        <h1 class="text-2xl font-bold">Gestión de Clientes</h1>
+        <form id="clienteForm" class="glass-panel rounded-xl p-5 grid grid-cols-1 md:grid-cols-5 gap-3">
+          <input id="cliNombre" placeholder="Nombre" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="cliApellido" placeholder="Apellido" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="cliCI" placeholder="C.I." required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="cliTel" placeholder="WhatsApp (ej. 0981...)" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <button type="submit" class="py-2 rounded-lg bg-cyan-500 text-black font-semibold hover:bg-cyan-400">Guardar Cliente</button>
+        </form>
+        <div class="glass-panel rounded-xl p-5 overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-gray-400 border-b border-white/10">
+              <tr><th class="py-2">Nombre y Apellido</th><th>C.I.</th><th>WhatsApp</th><th>Órdenes</th><th>Total Invertido</th></tr>
+            </thead>
+            <tbody id="clientesBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. ÓRDENES DE REPARACIÓN -->
+      <section id="sec-ordenes" class="app-section hidden space-y-5">
+        <h1 class="text-2xl font-bold">Órdenes de Reparación y Garantías</h1>
+        <form id="ordenForm" class="glass-panel rounded-xl p-5 grid grid-cols-1 md:grid-cols-6 gap-3">
+          <select id="ordCliente" required class="px-3 py-2 rounded-lg bg-black/60 border border-white/15"></select>
+          <input id="ordMarca" placeholder="Marca (ej. Samsung)" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="ordModelo" placeholder="Modelo (ej. A54)" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="ordFalla" placeholder="Falla reportada" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="ordPresupuesto" type="number" min="0" placeholder="Presupuesto (Gs.)" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <button type="submit" class="py-2 rounded-lg bg-cyan-500 text-black font-semibold hover:bg-cyan-400">Nueva Orden</button>
+        </form>
+        <div class="glass-panel rounded-xl p-5 overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-gray-400 border-b border-white/10">
+              <tr><th class="py-2">#</th><th>Cliente</th><th>Equipo</th><th>Falla</th><th>Presupuesto</th><th>Estado</th><th>Fin Garantía</th></tr>
+            </thead>
+            <tbody id="ordenesBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. INVENTARIO -->
+      <section id="sec-inventario" class="app-section hidden space-y-5">
+        <h1 class="text-2xl font-bold">Inventario de Repuestos y Accesorios</h1>
+        <form id="productoForm" class="glass-panel rounded-xl p-5 grid grid-cols-1 md:grid-cols-6 gap-3">
+          <select id="prodCat" required class="px-3 py-2 rounded-lg bg-black/60 border border-white/15"></select>
+          <input id="prodNombre" placeholder="Nombre del artículo" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="prodCosto" type="number" min="0" placeholder="Costo (Gs.)" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="prodVenta" type="number" min="0" placeholder="Precio Venta (Gs.)" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <input id="prodStock" type="number" min="0" placeholder="Stock actual" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <div class="flex gap-2">
+            <input id="prodMin" type="number" min="0" value="2" placeholder="Mín." required class="w-20 px-2 py-2 rounded-lg bg-black/40 border border-white/15" />
+            <button type="submit" class="flex-1 py-2 rounded-lg bg-cyan-500 text-black font-semibold hover:bg-cyan-400">Guardar</button>
+          </div>
+        </form>
+        <div class="glass-panel rounded-xl p-5 overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-gray-400 border-b border-white/10">
+              <tr><th class="py-2">Artículo</th><th>Categoría</th><th>Precio Venta</th><th>Stock</th><th>Mínimo</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="inventarioBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. VENTAS Y PAGOS -->
+      <section id="sec-ventas" class="app-section hidden space-y-5">
+        <h1 class="text-2xl font-bold">Ventas Directas y Pagos</h1>
+        <form id="ventaForm" class="glass-panel rounded-xl p-5 grid grid-cols-1 md:grid-cols-5 gap-3">
+          <select id="venCliente" required class="px-3 py-2 rounded-lg bg-black/60 border border-white/15"></select>
+          <select id="venProducto" required class="px-3 py-2 rounded-lg bg-black/60 border border-white/15"></select>
+          <input id="venCantidad" type="number" min="1" value="1" required class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+          <select id="venMetodo" required class="px-3 py-2 rounded-lg bg-black/60 border border-white/15">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia bancaria">Transferencia bancaria</option>
+          </select>
+          <button type="submit" class="py-2 rounded-lg bg-green-500 text-black font-semibold hover:bg-green-400">Registrar Venta</button>
+        </form>
+        <div class="glass-panel rounded-xl p-5 overflow-x-auto">
+          <h2 class="text-lg font-semibold mb-3">Historial de Pagos y Comprobantes</h2>
+          <table class="w-full text-sm text-left">
+            <thead class="text-gray-400 border-b border-white/10">
+              <tr><th class="py-2">Comprobante</th><th>Concepto</th><th>Cliente</th><th>Método</th><th>Monto</th><th>Fecha</th></tr>
+            </thead>
+            <tbody id="pagosBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. REPORTES -->
+      <section id="sec-reportes" class="app-section hidden space-y-5">
+        <h1 class="text-2xl font-bold">Reportes del Taller</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-xl p-5">
+            <h2 class="text-lg font-semibold mb-3">Ingresos Mensuales</h2>
+            <table class="w-full text-sm text-left">
+              <thead class="text-gray-400 border-b border-white/10">
+                <tr><th class="py-2">Mes</th><th>Operaciones</th><th>Total Cobrado</th></tr>
+              </thead>
+              <tbody id="repIngresosBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+          <div class="glass-panel rounded-xl p-5">
+            <h2 class="text-lg font-semibold mb-3">Fallas Más Frecuentes</h2>
+            <table class="w-full text-sm text-left">
+              <thead class="text-gray-400 border-b border-white/10">
+                <tr><th class="py-2">Falla Reportada</th><th>Cantidad</th></tr>
+              </thead>
+              <tbody id="repFallasBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
